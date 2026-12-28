@@ -1,16 +1,15 @@
 package com.rafael.todo;
 
 
-import com.rafael.todo.db.DB;
-
-import java.sql.SQLException;
+import com.rafael.todo.db.DatabaseInitializer;
 
 public class Main {
     public static void main(String[] args) {
-        try (var connection = DB.connect()) {
+        try {
+            DatabaseInitializer.initialize();
             System.out.println("Connected to the PostgreSQL database.");
-        } catch (SQLException e) {
-            System.err.println(e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }
