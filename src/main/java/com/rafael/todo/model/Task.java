@@ -1,5 +1,6 @@
 package com.rafael.todo.model;
 
+import java.sql.Date;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -46,10 +47,6 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
     }
 
     public void setCreatedAt(LocalDateTime createdAt) {
